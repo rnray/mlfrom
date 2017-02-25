@@ -90,9 +90,7 @@ class KMeans():
 # Demo
 def main():
     # Load the dataset
-    data = datasets.load_iris()
-    X = normalize(data.data)
-    y = data.target
+    X, y = datasets.make_blobs(noise=0.1)
 
     # Cluster the data using K-Means
     clf = KMeans(k=3)
@@ -102,6 +100,7 @@ def main():
     pca = PCA()
     pca.plot_in_2d(X, y_pred)
     pca.plot_in_2d(X, y)
+
 
 
 
