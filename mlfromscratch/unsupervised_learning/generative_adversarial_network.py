@@ -130,7 +130,7 @@ class GAN():
             # Train the generator
             g_loss, g_acc = self.combined.train_on_batch(noise, valid)
 
-            # Plot the progress
+            # Display the progress
             print ("%d [D loss: %f, acc: %.2f%%] [G loss: %f, acc: %.2f%%]" % (epoch, d_loss, 100*d_acc, g_loss, 100*g_acc))
 
             # If at save interval => save generated image samples
@@ -159,6 +159,6 @@ class GAN():
 
 if __name__ == '__main__':
     gan = GAN()
-    gan.train(epochs=50000, batch_size=32, save_interval=400)
+    gan.train(epochs=80000, batch_size=64, save_interval=400)
 
 
