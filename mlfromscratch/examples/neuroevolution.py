@@ -31,16 +31,16 @@ def main():
         return model
 
     # Print the model summary of a individual in the population
-    print ()
+    print ("")
     model_builder(n_inputs=X.shape[1], n_outputs=y.shape[1]).summary()
 
     population_size = 100
-    n_generations = 1000
+    n_generations = 3000
     mutation_rate = 0.01
 
     print ("Population Size: %d" % population_size)
     print ("Generations: %d" % n_generations)
-    print ("Mutation Rate: %d" % mutation_rate)
+    print ("Mutation Rate: %.2f" % mutation_rate)
     print ("")
 
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4, seed=1)
@@ -52,7 +52,6 @@ def main():
     model = model.evolve(X_train, y_train, n_generations=n_generations)
 
     loss, accuracy = model.test_on_batch(X_test, y_test)
-    print ("Test set accuracy: %.1f%%" % float(100*accuracy))
 
     # Reduce dimension to 2D using PCA and plot the results
     y_pred = np.argmax(model.predict(X_test), axis=1)
